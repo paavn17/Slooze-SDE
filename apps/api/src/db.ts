@@ -5,8 +5,19 @@ import { PrismaClient } from './generated/prisma/client';
 export function databaseOptions() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) throw new Error('DATABASE_URL is required.');
-  const schema = new URL(connectionString).searchParams.get('schema') ?? 'slooze';
-  return { adapter: new PrismaPg({ connectionString, max: 5, connectionTimeoutMillis: 5_000 }, { schema }) };
+  const url = new URL(connectionString);
+  const schema = url.searchParams.get('schema') ?? 'slooze';
+  const encodedCa = process.env.DATABASE_CA_CERT_BASE64;
+  if (encodedCa) {
+    // Connection-string SSL settings override the pg SSL options.
+    for (const key of ['sslmode', 'sslrootcert', 'sslcert', 'sslkey']) {
+      url.searchParams.delete(key);
+    }
+  }
+  const ssl = encodedCa ? { ca: Buffer.from(encodedCa, 'base64').toString('utf8'), rejectUnauthorized: true } : undefined;
+  return {
+    adapter: new PrismaPg({ connectionString: url.toString(), ssl, max: 5, connectionTimeoutMillis: 5_000 }, { schema }),
+  };
 }
 
 @Injectable()

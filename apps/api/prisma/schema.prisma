@@ -26,6 +26,7 @@ model UserProfile {
   name        String
   role        Role
   country     Country?
+  orders      Order[]
 }
 
 model Restaurant {
@@ -37,6 +38,7 @@ model Restaurant {
   description String
   image       String
   menu         MenuItem[]
+  orders       Order[]
 
   @@index([country, name])
 }
@@ -49,6 +51,42 @@ model MenuItem {
   description  String
   price        Int
   available    Boolean    @default(true)
+  orderItems   OrderItem[]
 
   @@index([restaurantId])
+}
+
+enum OrderStatus {
+  DRAFT
+  PAID
+  CANCELED
+}
+
+model Order {
+  id           String       @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant   @relation(fields: [restaurantId], references: [id])
+  creatorId    String
+  creator      UserProfile  @relation(fields: [creatorId], references: [id])
+  status       OrderStatus  @default(DRAFT)
+  currency     String
+  total        Int
+  version      Int          @default(0)
+  createdAt    DateTime     @default(now())
+  items        OrderItem[]
+
+  @@index([creatorId, createdAt])
+  @@index([restaurantId, createdAt])
+}
+
+model OrderItem {
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId String
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+  name       String
+  unitPrice  Int
+  quantity   Int
+
+  @@id([orderId, menuItemId])
 }

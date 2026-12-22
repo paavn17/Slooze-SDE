@@ -7,6 +7,7 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { Auth, AuthResolver, SessionGuard } from './auth';
 import { CatalogResolver } from './catalog';
 import { Database } from './db';
+import { Orders, OrdersResolver } from './orders';
 
 @Controller()
 class HealthController {
@@ -30,7 +31,10 @@ class HealthController {
     }),
   ],
   controllers: [HealthController],
-  providers: [Database, Auth, SessionGuard, AuthResolver, CatalogResolver],
+  providers: [
+    Database, Auth, SessionGuard, AuthResolver, CatalogResolver,
+    Orders, OrdersResolver,
+  ],
 })
 class AppModule {}
 

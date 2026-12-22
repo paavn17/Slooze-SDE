@@ -9,6 +9,7 @@ type Request = { headers: { authorization?: string }; actor?: UserProfile };
 
 @ObjectType()
 class Viewer {
+  @Field() id!: string;
   @Field() name!: string;
   @Field() role!: string;
   @Field(() => String, { nullable: true }) country!: string | null;

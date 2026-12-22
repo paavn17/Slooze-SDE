@@ -28,6 +28,7 @@ class OrderRestaurant {
 
 @ObjectType()
 class OrderCreator {
+  @Field() id!: string;
   @Field() name!: string;
 }
 
@@ -54,7 +55,7 @@ export class OrderView {
 
 export const orderInclude = {
   restaurant: true,
-  creator: { select: { name: true } },
+  creator: { select: { id: true, name: true } },
   items: { orderBy: { name: 'asc' } },
   payment: true,
 } satisfies Prisma.OrderInclude;

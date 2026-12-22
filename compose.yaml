@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: slooze
+      POSTGRES_PASSWORD: slooze
+      POSTGRES_DB: slooze
+    ports:
+      - "127.0.0.1:55440:5432"
+    volumes:
+      - slooze_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U slooze -d slooze"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  slooze_pg:

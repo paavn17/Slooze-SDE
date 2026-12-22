@@ -4,8 +4,10 @@
   "workspaces": ["apps/*"],
   "engines": { "node": ">=22.12" },
   "scripts": {
+    "postinstall": "npm run db:generate",
     "dev": "concurrently -k -n api,web \"npm run dev -w @slooze/api\" \"npm run dev -w @slooze/web\"",
     "build": "npm run build -w @slooze/api && npm run build -w @slooze/web",
+    "test:api": "node --test apps/api/test/ordering.test.mjs",
     "db:generate": "npm run db:generate -w @slooze/api",
     "db:migrate": "npm run db:migrate -w @slooze/api",
     "db:seed": "npm run db:seed -w @slooze/api"

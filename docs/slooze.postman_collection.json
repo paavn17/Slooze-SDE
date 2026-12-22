@@ -1,0 +1,408 @@
+{
+  "info": {
+    "name": "Slooze Kitchen GraphQL",
+    "description": "Run Local demo sign-in and select a profileId. Save a Member draft, sign in as the matching Manager, and check it out. For a hosted API, set graphqlUrl and paste a Supabase access token into accessToken.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "graphqlUrl",
+      "value": "http://localhost:4000/graphql",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "profileId",
+      "value": "thanos",
+      "type": "string"
+    },
+    {
+      "key": "restaurantId",
+      "value": "copper",
+      "type": "string"
+    },
+    {
+      "key": "menuItemId",
+      "value": "copper-1",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "methodId",
+      "value": "demo-in",
+      "type": "string"
+    },
+    {
+      "key": "managedMethodId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Local demo sign-in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation ($profileId: String!) { demoSignIn(profileId: $profileId) }\",\n  \"variables\": {\n    \"profileId\": \"{{profileId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const value = pm.response.json().data?.demoSignIn;",
+              "if (value) pm.collectionVariables.set(\"accessToken\", value);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Current user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { me { id name role country } }\",\n  \"variables\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "List restaurants and menus",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { restaurants { id name country menu { id name price } } }\",\n  \"variables\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "View one menu",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query ($id: String!) { restaurant(id: $id) { id name country menu { id name price } } }\",\n  \"variables\": {\n    \"id\": \"{{restaurantId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "Create draft",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation ($restaurantId: String!, $items: [OrderLineInput!]!) { createOrder(restaurantId: $restaurantId, items: $items) { id status total currency restaurant { id name country } creator { name } items { name quantity unitPrice } payment { label last4 refundedAt } } }\",\n  \"variables\": {\n    \"restaurantId\": \"{{restaurantId}}\",\n    \"items\": [\n      {\n        \"menuItemId\": \"{{menuItemId}}\",\n        \"quantity\": 1\n      }\n    ]\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const value = pm.response.json().data?.createOrder;",
+              "if (value) pm.collectionVariables.set(\"orderId\", value.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update own draft",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation ($id: String!, $items: [OrderLineInput!]!) { updateDraft(id: $id, items: $items) { id status total currency restaurant { id name country } creator { name } items { name quantity unitPrice } payment { label last4 refundedAt } } }\",\n  \"variables\": {\n    \"id\": \"{{orderId}}\",\n    \"items\": [\n      {\n        \"menuItemId\": \"{{menuItemId}}\",\n        \"quantity\": 2\n      }\n    ]\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "View order queue",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { orders { id status total currency restaurant { id name country } creator { name } items { name quantity unitPrice } payment { label last4 refundedAt } } }\",\n  \"variables\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "View order by ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query ($id: String!) { order(id: $id) { id status total currency restaurant { id name country } creator { name } items { name quantity unitPrice } payment { label last4 refundedAt } } }\",\n  \"variables\": {\n    \"id\": \"{{orderId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "List checkout methods",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { checkoutPaymentMethods { id label country last4 active } }\",\n  \"variables\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "Simulate checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation ($id: String!, $methodId: String!) { checkoutOrder(id: $id, methodId: $methodId) { id status total currency restaurant { id name country } creator { name } items { name quantity unitPrice } payment { label last4 refundedAt } } }\",\n  \"variables\": {\n    \"id\": \"{{orderId}}\",\n    \"methodId\": \"{{methodId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "Cancel order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation ($id: String!) { cancelOrder(id: $id) { id status total currency restaurant { id name country } creator { name } items { name quantity unitPrice } payment { label last4 refundedAt } } }\",\n  \"variables\": {\n    \"id\": \"{{orderId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "Admin list payment methods",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { paymentMethods { id label country last4 active } }\",\n  \"variables\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    },
+    {
+      "name": "Admin add method",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation ($input: PaymentMethodInput!) { addPaymentMethod(input: $input) { id label country last4 active } }\",\n  \"variables\": {\n    \"input\": {\n      \"country\": \"IN\",\n      \"label\": \"Demo team wallet\",\n      \"last4\": \"1234\",\n      \"active\": true\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const value = pm.response.json().data?.addPaymentMethod;",
+              "if (value) pm.collectionVariables.set(\"managedMethodId\", value.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin update method",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation ($id: String!, $input: PaymentMethodInput!) { updatePaymentMethod(id: $id, input: $input) { id label country last4 active } }\",\n  \"variables\": {\n    \"id\": \"{{managedMethodId}}\",\n    \"input\": {\n      \"country\": \"IN\",\n      \"label\": \"Renamed demo wallet\",\n      \"last4\": \"1234\",\n      \"active\": false\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{graphqlUrl}}"
+      }
+    }
+  ]
+}

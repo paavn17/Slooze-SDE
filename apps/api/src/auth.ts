@@ -1,7 +1,7 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException, createParamDecorator } from '@nestjs/common';
 import { Args, Context, Field, GqlExecutionContext, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
 import { JwtService } from '@nestjs/jwt';
-import { UserProfile } from '@prisma/client';
+import { UserProfile } from './generated/prisma/client';
 import { SupabaseClient, createClient } from '@supabase/supabase-js';
 import { Database } from './db';
 

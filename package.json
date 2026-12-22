@@ -2,7 +2,7 @@
   "name": "slooze-ordering",
   "private": true,
   "workspaces": ["apps/*"],
-  "engines": { "node": ">=22.12" },
+  "engines": { "node": ">=22.15" },
   "scripts": {
     "postinstall": "npm run db:generate",
     "dev": "concurrently -k -n api,web \"npm run dev -w @slooze/api\" \"npm run dev -w @slooze/web\"",
@@ -12,5 +12,10 @@
     "db:migrate": "npm run db:migrate -w @slooze/api",
     "db:seed": "npm run db:seed -w @slooze/api"
   },
-  "devDependencies": { "concurrently": "^9.2.1" }
+  "devDependencies": { "concurrently": "^9.2.1" },
+  "overrides": {
+    "@graphql-tools/utils": "12.1.0",
+    "effect": "^3.22.1",
+    "mysql2": "3.27.0"
+  }
 }

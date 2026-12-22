@@ -1,6 +1,6 @@
 import { NotFoundException, UseGuards } from '@nestjs/common';
 import { Args, Field, Int, ObjectType, Query, Resolver } from '@nestjs/graphql';
-import { UserProfile } from '@prisma/client';
+import { UserProfile } from './generated/prisma/client';
 import { Actor, SessionGuard } from './auth';
 import { Database } from './db';
 

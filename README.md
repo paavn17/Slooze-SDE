@@ -2,7 +2,7 @@
 
 ## Run locally
 
-Use Node.js 22.12 or later and npm. Start the included PostgreSQL service with Docker Compose, or point the API at an existing PostgreSQL database.
+Use Node.js 22.15 or later and npm. Start the included PostgreSQL service with Docker Compose, or point the API at an existing PostgreSQL database.
 
 ```sh
 docker compose up -d --wait

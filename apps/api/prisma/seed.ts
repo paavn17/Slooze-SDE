@@ -1,9 +1,10 @@
 import 'dotenv/config';
-import { PrismaClient } from '@prisma/client';
 import { createClient } from '@supabase/supabase-js';
+import { PrismaClient } from '../src/generated/prisma/client';
+import { databaseOptions } from '../src/db';
 import { catalog, profiles } from './demo-data';
 
-const db = new PrismaClient();
+const db = new PrismaClient(databaseOptions());
 
 async function provisionSubjects() {
   const subjects = new Map<string, string>();

@@ -1,0 +1,48 @@
+import 'dotenv/config';
+import 'reflect-metadata';
+import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { Controller, Get, Module } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { GraphQLModule } from '@nestjs/graphql';
+import { Auth, AuthResolver, SessionGuard } from './auth';
+import { CatalogResolver } from './catalog';
+import { Database } from './db';
+
+@Controller()
+class HealthController {
+  constructor(private readonly db: Database) {}
+
+  @Get('health')
+  async health() {
+    await this.db.$queryRaw`SELECT 1`;
+    return { status: 'ok' };
+  }
+}
+
+@Module({
+  imports: [
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      autoSchemaFile: true,
+      introspection: process.env.NODE_ENV !== 'production',
+      allowBatchedHttpRequests: false,
+      includeStacktraceInErrorResponses: false,
+    }),
+  ],
+  controllers: [HealthController],
+  providers: [Database, Auth, SessionGuard, AuthResolver, CatalogResolver],
+})
+class AppModule {}
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.enableCors({
+    origin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
+    allowedHeaders: ['Authorization', 'Content-Type'],
+  });
+  app.enableShutdownHooks();
+  const localDemo = process.env.AUTH_MODE === 'demo';
+  await app.listen(Number(process.env.PORT ?? 4000), localDemo ? '127.0.0.1' : '0.0.0.0');
+}
+
+void bootstrap();

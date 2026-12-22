@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  MEMBER
+}
+
+enum Country {
+  IN
+  US
+}
+
+model UserProfile {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  authSubject String?  @unique
+  name        String
+  role        Role
+  country     Country?
+}
+
+model Restaurant {
+  id          String     @id
+  name        String
+  cuisine     String
+  city        String
+  country     Country
+  description String
+  image       String
+  menu         MenuItem[]
+
+  @@index([country, name])
+}
+
+model MenuItem {
+  id           String     @id
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  name         String
+  description  String
+  price        Int
+  available    Boolean    @default(true)
+
+  @@index([restaurantId])
+}

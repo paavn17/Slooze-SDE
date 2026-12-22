@@ -1,4 +1,4 @@
-import { Country, Role } from '../src/generated/prisma/client';
+import { Country, Role } from '../src/generated/prisma/client.js';
 
 export const profiles = [
   { id: 'nick', name: 'Nick Fury', role: Role.ADMIN, country: null },

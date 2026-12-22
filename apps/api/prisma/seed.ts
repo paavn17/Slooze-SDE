@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import { createClient } from '@supabase/supabase-js';
-import { PrismaClient } from '../src/generated/prisma/client';
-import { databaseOptions } from '../src/db';
-import { catalog, profiles } from './demo-data';
+import { PrismaClient } from '../src/generated/prisma/client.js';
+import { databaseOptions } from '../src/db.js';
+import { catalog, profiles } from './demo-data.js';
 
 const db = new PrismaClient(databaseOptions());
 

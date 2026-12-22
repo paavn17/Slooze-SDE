@@ -1,5 +1,6 @@
 {
   "name": "@slooze/api",
+  "type": "module",
   "private": true,
   "scripts": {
     "dev": "npm run build && concurrently -k -n types,server \"tsc --watch -p tsconfig.json\" \"node --watch dist/main.js\"",

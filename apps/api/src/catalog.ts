@@ -1,8 +1,8 @@
 import { NotFoundException, UseGuards } from '@nestjs/common';
 import { Args, Field, Int, ObjectType, Query, Resolver } from '@nestjs/graphql';
-import { UserProfile } from './generated/prisma/client';
-import { Actor, SessionGuard } from './auth';
-import { Database } from './db';
+import { UserProfile } from './generated/prisma/client.js';
+import { Actor, SessionGuard } from './auth.js';
+import { Database } from './db.js';
 
 @ObjectType()
 export class MenuItemView {

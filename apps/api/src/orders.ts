@@ -1,9 +1,9 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException, UseGuards } from '@nestjs/common';
 import { Args, Field, InputType, Int, Mutation, ObjectType, Query, Resolver } from '@nestjs/graphql';
-import { Prisma, UserProfile } from './generated/prisma/client';
-import { Actor, SessionGuard } from './auth';
-import { countryScope } from './catalog';
-import { Database } from './db';
+import { Prisma, UserProfile } from './generated/prisma/client.js';
+import { Actor, SessionGuard } from './auth.js';
+import { countryScope } from './catalog.js';
+import { Database } from './db.js';
 
 @InputType()
 class OrderLineInput {

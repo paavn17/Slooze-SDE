@@ -4,11 +4,11 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { Controller, Get, Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { GraphQLModule } from '@nestjs/graphql';
-import { Auth, AuthResolver, SessionGuard } from './auth';
-import { CatalogResolver } from './catalog';
-import { Database } from './db';
-import { Orders, OrdersResolver } from './orders';
-import { Payments, PaymentsResolver } from './payments';
+import { Auth, AuthResolver, SessionGuard } from './auth.js';
+import { CatalogResolver } from './catalog.js';
+import { Database } from './db.js';
+import { Orders, OrdersResolver } from './orders.js';
+import { Payments, PaymentsResolver } from './payments.js';
 
 @Controller()
 class HealthController {

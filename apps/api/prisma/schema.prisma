@@ -74,6 +74,7 @@ model Order {
   version      Int          @default(0)
   createdAt    DateTime     @default(now())
   items        OrderItem[]
+  payment      Payment?
 
   @@index([creatorId, createdAt])
   @@index([restaurantId, createdAt])
@@ -89,4 +90,28 @@ model OrderItem {
   quantity   Int
 
   @@id([orderId, menuItemId])
+}
+
+model PaymentMethod {
+  id       String    @id @default(cuid())
+  country  Country
+  label    String
+  last4    String
+  active   Boolean   @default(true)
+  payments Payment[]
+
+  @@index([country, active])
+}
+
+model Payment {
+  orderId    String        @id
+  order      Order         @relation(fields: [orderId], references: [id])
+  methodId   String
+  method     PaymentMethod @relation(fields: [methodId], references: [id])
+  label      String
+  last4      String
+  amount     Int
+  currency   String
+  paidAt     DateTime      @default(now())
+  refundedAt DateTime?
 }

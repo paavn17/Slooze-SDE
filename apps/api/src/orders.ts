@@ -32,6 +32,14 @@ class OrderCreator {
 }
 
 @ObjectType()
+class Receipt {
+  @Field() label!: string;
+  @Field() last4!: string;
+  @Field() paidAt!: Date;
+  @Field(() => Date, { nullable: true }) refundedAt!: Date | null;
+}
+
+@ObjectType()
 export class OrderView {
   @Field() id!: string;
   @Field() status!: string;
@@ -41,12 +49,14 @@ export class OrderView {
   @Field(() => OrderRestaurant) restaurant!: OrderRestaurant;
   @Field(() => OrderCreator) creator!: OrderCreator;
   @Field(() => [OrderLineView]) items!: OrderLineView[];
+  @Field(() => Receipt, { nullable: true }) payment!: Receipt | null;
 }
 
 export const orderInclude = {
   restaurant: true,
   creator: { select: { name: true } },
   items: { orderBy: { name: 'asc' } },
+  payment: true,
 } satisfies Prisma.OrderInclude;
 
 export function orderScope(actor: UserProfile): Prisma.OrderWhereInput {

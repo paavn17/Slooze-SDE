@@ -60,6 +60,13 @@ async function seed() {
         await tx.menuItem.upsert({ where: { id }, create: item, update: item });
       }
     }
+    await tx.paymentMethod.createMany({
+      data: [
+        { id: 'demo-in', country: 'IN', label: 'India team wallet', last4: '4242' },
+        { id: 'demo-us', country: 'US', label: 'US team wallet', last4: '8080' },
+      ],
+      skipDuplicates: true,
+    });
   });
   console.log('Seeded six profiles and six restaurant menus.');
 }

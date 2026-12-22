@@ -68,7 +68,7 @@ async function seed() {
       ],
       skipDuplicates: true,
     });
-  });
+  }, { timeout: 30_000 });
   console.log('Seeded six profiles and six restaurant menus.');
 }
 

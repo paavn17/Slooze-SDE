@@ -13,7 +13,7 @@ import {
 } from './api';
 import { OrderQueue } from './orders';
 import { PaymentSettings } from './payments';
-import { Brand, DemoAccounts } from './identity-ui';
+import { Brand, DemoAccounts, ProfileAvatar } from './identity-ui';
 import { Dialog } from './dialog';
 
 type Tab = 'browse' | 'orders' | 'payments';
@@ -120,7 +120,7 @@ export function Kitchen({ viewer, demo, busy, sessionError, onSelect, onSignOut 
         {viewer.role === 'ADMIN' && <button className={tab === 'payments' ? 'nav-item active' : 'nav-item'} aria-current={tab === 'payments' ? 'page' : undefined} onClick={() => go('payments')}><CreditCard size={19} /> <span>Payment methods</span></button>}
       </nav>
       <button className="profile" onClick={() => setOverlay('account')} aria-label={demo ? 'Switch demo account' : 'Account settings'}>
-        <span className="avatar">{viewer.name.split(' ').slice(0, 2).map(word => word[0]).join('')}</span>
+        <ProfileAvatar id={viewer.id} name={viewer.name} />
         <span className="profile-text"><strong>{viewer.name}</strong><small>{viewer.role.toLowerCase()} · {scope}</small></span>
         <ChevronDown size={16} />
       </button>

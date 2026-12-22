@@ -25,6 +25,12 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .profile { display: flex; align-items: center; gap: 9px; margin-top: auto; border-top: 1px solid #3b5143; padding: 17px 2px 0; text-align: left; }
 .profile:hover .profile-text strong { color: var(--leaf); }
 .avatar { width: 36px; height: 36px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; background: #e8dcb8; color: #283c2a; font-size: 12px; font-weight: 750; }
+.avatar[data-character="marvel"] { background: #f8e2ab; color: #785010; }
+.avatar[data-character="america"] { background: #dce9fa; color: #224c7a; }
+.avatar[data-character="nick"] { background: #e1e4eb; color: #353d51; }
+.avatar[data-character="thanos"] { background: #ebdcf5; color: #634183; }
+.avatar[data-character="thor"] { background: #fae0d5; color: #873f31; }
+.avatar[data-character="travis"] { background: #deebd9; color: #345e3d; }
 .profile-text { display: grid; gap: 2px; flex: 1; min-width: 0; }
 .profile-text strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile-text small { color: #c6d0bf; font-size: 11px; text-transform: capitalize; }
@@ -143,7 +149,8 @@ dialog.drawer { inset: 0 0 0 auto; margin: 0; height: 100svh; max-height: 100svh
 .account-card:hover { background: #eef2e4; }
 .account-card strong { display: block; font-size: 13px; }
 .account-card small { color: var(--muted); font-size: 11px; }
-.account-card svg { flex: none; color: var(--green); }
+.account-card-text { flex: 1; min-width: 0; }
+.account-arrow { flex: none; color: var(--green); }
 .signout { margin-top: 14px; }
 
 @media (max-width: 1050px) {
@@ -175,6 +182,7 @@ dialog.drawer { inset: 0 0 0 auto; margin: 0; height: 100svh; max-height: 100svh
 }
 
 @media (max-width: 485px) {
+  .account-grid { grid-template-columns: 1fr; }
   .profile-text { display: none; }
   .hero-image { width: 72%; object-position: 46%; }
   .hero::after { background: linear-gradient(90deg, #26392a 0%, #26392a 19%, #26392ae0 39%, #26392a20 100%); }
